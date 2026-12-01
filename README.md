@@ -65,8 +65,17 @@
 | **Frontend** | React, TypeScript, Vite, PWA (Service Worker), Electron | Next.js |
 | **CV / AI** | OpenCV (Python · WASM), Gemini Vision API | — |
 | **Infra** | GitHub Actions, Docker Compose, Cloudflare Pages · Workers, Vercel, Railway | AWS, Terraform |
-
 ---
+
+## AI Orchestration
+
+<img width="3600" height="1491" alt="AI_Orchestration_GitHub_Grayscale_v3" src="https://github.com/user-attachments/assets/656452bb-31f8-4ea6-936f-9384bb0e0150" />
+
+개발 시 기본 구조로 사용하는 자체 설계 AI 오케스트레이션 하네스입니다. 단일 AI 모델에 개발 과정 전체를 의존하지 않고, 각 모델에 설계, 기능 구현, 테스트 작성, 코드 리뷰 등의 역할을 분담하여 개발 생산성과 코드 신뢰성을 확보하고자 했습니다.
+
+Git Worktree를 활용해 기능 구현과 회귀 테스트 작성을 독립적으로 수행하며, 변경 사항의 영향 범위에 따라 교차 리뷰를 진행하도록 설계했습니다. 이후 GitHub Actions 기반의 CI/CD 파이프라인을 통해 테스트, 스테이징 검증, 운영 배포 및 자동 롤백으로 이어지는 품질 관리 체계를 구성했습니다.
+
+특히 정상적인 배포 과정에서는 AI 모델의 개입을 배제하고, 실패 원인이 불명확한 경우에만 AI를 활용하도록 하여 실행의 일관성을 확보하고 불필요한 토큰 소비를 최소화하고자 합니다.
 
 ## 📂 Featured Projects
 
