@@ -69,7 +69,7 @@
 
 ## AI Orchestration
 
-<img width="3600" height="1491" alt="AI_Orchestration_GitHub_Grayscale_v3" src="https://github.com/user-attachments/assets/656452bb-31f8-4ea6-936f-9384bb0e0150" />
+![AI 개발과 통합, 품질 검증과 독립 리뷰, CI/CD와 운영 복구를 담은 3단 워크플로우](./assets/project-harness.png)
 
 개발 시 기본 구조로 사용하는 자체 설계 AI 오케스트레이션 하네스입니다. 단일 AI 모델에 개발 과정 전체를 의존하지 않고, 각 모델에 설계, 기능 구현, 테스트 작성, 코드 리뷰 등의 역할을 분담하여 개발 생산성과 코드 신뢰성을 확보하고자 했습니다.
 
