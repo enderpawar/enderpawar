@@ -78,30 +78,7 @@ Git Worktree를 활용해 기능 구현과 회귀 테스트 작성을 독립적�
 
 ## 📂 Featured Projects
 
-### 1. Spindle | 휴대폰을 돌려 만나는 관광 분산형 탐색 PWA
-<img width="3840" height="2160" alt="Spindle 홈, 스핀, 결과 카드, 코스 안내 화면" src="assets/spindle.jpg" />
-
-> "설득이 아니라 게임 구조로 관광 쏠림을 흩어 놓기"
-
-[📂 Repository](https://github.com/enderpawar/Spindle) · [🔗 Live Demo](https://spindle-6vp.pages.dev) · [Google Play](https://play.google.com/store/apps/details?id=kr.spindle.app) · [App Store](https://apps.apple.com/kr/app/spindle/id6807658917) · `React` `TypeScript` `PWA` `Cloudflare Workers` `Spring Boot` `MySQL` `TourAPI`
-
-2026 관광데이터 활용 공모전 출품작 · 1인 개발
-
-- **Problem** — 부산 방문객의 기억이 해운대(58.4%)·광안리(31.7%) 같은 소수 대표지에 쏠려 있습니다. 반경 검색은 바다 건너 직선거리도 "가깝다"고 판단합니다.
-- **Solution** — 휴대폰을 돌려 정한 8방위 안에서 방향 일치도 × 접근 가능성 × 운영 상태 × 분산 가중치로 후보를 좁힌 뒤 가중 랜덤으로 추천합니다.
-  대상지를 5개 생활권 존으로 나누고 교량·지하철 경유 비용을 반영한 **존-교량 접근성 모델**을 직접 설계했습니다.
-- **Privacy by Design** — GPS 좌표·방위각은 어떤 서버로도 보내지 않고 위치 계산을 전부 단말에서 합니다.
-  선언에 그치지 않도록 금지 패턴 스캐너가 커밋마다 좌표 전송 코드를 차단합니다.
-- **My Part**
-  - **UI·프론트엔드 전반 설계 및 구현** — 홈·방향 스핀·추천 결과·코스 안내·지도·도장깨기 화면과 React·TypeScript PWA 구조, 단말 내 추천 계산 및 로컬 우선 동기화 흐름
-  - **백엔드 설계 및 구현** — Cloudflare Workers의 TourAPI 프록시와 Spring Boot 서버 구성. 익명 기기 JWT 인증·토큰 회전·기기 이전, 도장 동기화, 운영자 큐레이션·감사 기록, 기간 미션 API 구현
-  - **데이터·운영 기반** — JPA·MySQL·Flyway 스키마 관리, 동시성 제어, 공통 오류 응답·요청 추적, Docker Compose·CI·배포 및 백업 스크립트 구성
-- **Results**
-  - TourAPI 2개 서비스(관광정보 + 집중률 예측) 실시간 연동, 숨은 명소(T3)는 대표 관광지(T1)보다 **3.2배 높은 분산 가중치**
-  - 공모전 이후 Spring Boot 백엔드 추가 — 로그인 없는 익명 기기 토큰(JWT), 도장 동기화, 운영자 큐레이션, Flyway·MySQL 8.4·Docker compose 배포
-  - 백엔드가 죽어도 핵심 동선(스핀 → 추천 → 결과)은 그대로 동작하는 **로컬 우선** 구조
-
-### 2. STack | 과제 확인부터 복습까지, 한 화면 학습 플랫폼 (팀 프로젝트)
+### 1. STack | 과제 확인부터 복습까지, 한 화면 학습 플랫폼 (팀 프로젝트)
 <img width="2560" height="1440" alt="STack 발표 표지 — 과제 확인부터 복습까지" src="assets/stack.jpg" />
 
 > "마감은 홈에서, 복습은 과목 학습실에서 이어 주기"
@@ -124,6 +101,29 @@ Git Worktree를 활용해 기능 구현과 회귀 테스트 작성을 독립적�
   - **프론트엔드·API 연동** — 학교 계정 로그인, 수강과목 동기화, 오류 응답·업로드 거절 처리
   - **백엔드 초기 구조 설계** — 프로젝트 초기에 백엔드의 기본 구조와 구성 방향 설계에 기여
 - **협업** — Jira 이슈 → 브랜치 → PR 리뷰 흐름, 결정은 ADR 38건으로 기록, CI에서 MySQL 마이그레이션·ERD 스냅샷·모듈 의존 규칙까지 검사
+
+### 2. Spindle | 휴대폰을 돌려 만나는 관광 분산형 탐색 PWA
+<img width="3840" height="2160" alt="Spindle 홈, 스핀, 결과 카드, 코스 안내 화면" src="assets/spindle.jpg" />
+
+> "설득이 아니라 게임 구조로 관광 쏠림을 흩어 놓기"
+
+[📂 Repository](https://github.com/enderpawar/Spindle) · [🔗 Live Demo](https://spindle-6vp.pages.dev) · [Google Play](https://play.google.com/store/apps/details?id=kr.spindle.app) · [App Store](https://apps.apple.com/kr/app/spindle/id6807658917) · `React` `TypeScript` `PWA` `Cloudflare Workers` `Spring Boot` `MySQL` `TourAPI`
+
+2026 관광데이터 활용 공모전 출품작 · 1인 개발
+
+- **Problem** — 부산 방문객의 기억이 해운대(58.4%)·광안리(31.7%) 같은 소수 대표지에 쏠려 있습니다. 반경 검색은 바다 건너 직선거리도 "가깝다"고 판단합니다.
+- **Solution** — 휴대폰을 돌려 정한 8방위 안에서 방향 일치도 × 접근 가능성 × 운영 상태 × 분산 가중치로 후보를 좁힌 뒤 가중 랜덤으로 추천합니다.
+  대상지를 5개 생활권 존으로 나누고 교량·지하철 경유 비용을 반영한 **존-교량 접근성 모델**을 직접 설계했습니다.
+- **Privacy by Design** — GPS 좌표·방위각은 어떤 서버로도 보내지 않고 위치 계산을 전부 단말에서 합니다.
+  선언에 그치지 않도록 금지 패턴 스캐너가 커밋마다 좌표 전송 코드를 차단합니다.
+- **My Part**
+  - **UI·프론트엔드 전반 설계 및 구현** — 홈·방향 스핀·추천 결과·코스 안내·지도·도장깨기 화면과 React·TypeScript PWA 구조, 단말 내 추천 계산 및 로컬 우선 동기화 흐름
+  - **백엔드 설계 및 구현** — Cloudflare Workers의 TourAPI 프록시와 Spring Boot 서버 구성. 익명 기기 JWT 인증·토큰 회전·기기 이전, 도장 동기화, 운영자 큐레이션·감사 기록, 기간 미션 API 구현
+  - **데이터·운영 기반** — JPA·MySQL·Flyway 스키마 관리, 동시성 제어, 공통 오류 응답·요청 추적, Docker Compose·CI·배포 및 백업 스크립트 구성
+- **Results**
+  - TourAPI 2개 서비스(관광정보 + 집중률 예측) 실시간 연동, 숨은 명소(T3)는 대표 관광지(T1)보다 **3.2배 높은 분산 가중치**
+  - 공모전 이후 Spring Boot 백엔드 추가 — 로그인 없는 익명 기기 토큰(JWT), 도장 동기화, 운영자 큐레이션, Flyway·MySQL 8.4·Docker compose 배포
+  - 백엔드가 죽어도 핵심 동선(스핀 → 추천 → 결과)은 그대로 동작하는 **로컬 우선** 구조
 
 ### 3. CS-NextDoor | OpenCV × Gemini 기반 PC 진단 가이드
 <img width="1151" height="1638" alt="image" src="https://github.com/user-attachments/assets/ebbc5f80-2809-4253-a04e-91bb5b17ec92" />
